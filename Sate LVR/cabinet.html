@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Личный кабинет LVR — бонусная программа, профиль и управление аккаунтом.">
+  <meta name="theme-color" content="#000000">
+  <meta name="color-scheme" content="dark">
+  <meta name="robots" content="noindex, nofollow">
+
+  <title>Личный кабинет — LVR</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="cabinet-page">
+  <a class="skip-link" href="#main">Перейти к содержимому</a>
+
+  <header class="site-header" data-header>
+    <div class="site-header__shell">
+      <div class="container site-header__inner">
+      <a href="index.html" class="logo" aria-label="LVR — на главную">
+        <span class="logo__mark" aria-hidden="true">LVR</span>
+      </a>
+
+      <button
+        class="nav-toggle"
+        type="button"
+        aria-label="Открыть меню"
+        aria-expanded="false"
+        aria-controls="cabinet-nav"
+        data-nav-toggle
+      >
+        <span class="nav-toggle__bar" aria-hidden="true"></span>
+        <span class="nav-toggle__bar" aria-hidden="true"></span>
+        <span class="nav-toggle__bar" aria-hidden="true"></span>
+      </button>
+
+      <nav class="site-nav" id="cabinet-nav" aria-label="Навигация кабинета" data-nav>
+        <ul class="site-nav__list">
+          <li><a class="site-nav__link" href="index.html">Главная</a></li>
+          <li><a class="site-nav__link is-active" href="cabinet.html" aria-current="page">Кабинет</a></li>
+          <li><a class="site-nav__link site-nav__link--accent" href="index.html#contact">Новый релиз</a></li>
+        </ul>
+
+        <div class="site-nav__auth" data-auth-shell></div>
+      </nav>
+    </div>
+    </div>
+  </header>
+
+  <main id="main" class="cabinet">
+    <div class="container">
+      <header class="cabinet__header">
+        <div>
+          <p class="eyebrow">Личный кабинет</p>
+          <h1 class="cabinet__title" data-cabinet-greeting>Здравствуйте</h1>
+          <p class="cabinet__lead">Управляйте профилем и бонусной программой LVR</p>
+        </div>
+        <button class="btn btn--ghost" type="button" data-cabinet-logout>Выйти из аккаунта</button>
+      </header>
+
+      <div class="cabinet-tabs" role="tablist" aria-label="Разделы кабинета">
+        <button class="cabinet-tabs__btn is-active" type="button" role="tab" aria-selected="true" data-cabinet-tab="bonus">Бонусная программа</button>
+        <button class="cabinet-tabs__btn" type="button" role="tab" aria-selected="false" data-cabinet-tab="profile">Профиль</button>
+      </div>
+
+      <section class="cabinet-panel" data-cabinet-panel="bonus" aria-label="Бонусная программа">
+        <div class="bonus-dashboard">
+          <div class="bonus-card bonus-card--balance">
+            <span class="bonus-card__label">Ваш баланс</span>
+            <p class="bonus-card__value" data-bonus-points>0</p>
+            <span class="bonus-card__unit">баллов</span>
+          </div>
+
+          <div class="bonus-card bonus-card--tier">
+            <span class="bonus-card__label">Статус</span>
+            <p class="bonus-card__tier" data-bonus-tier>Starter</p>
+            <div class="bonus-progress">
+              <div class="bonus-progress__bar" data-bonus-progress style="width: 0%"></div>
+            </div>
+            <p class="bonus-progress__hint" data-bonus-progress-hint>До следующего уровня: 200 баллов</p>
+          </div>
+
+          <div class="bonus-card bonus-card--rewards">
+            <h2 class="bonus-card__title">Обменять баллы</h2>
+            <ul class="reward-list" data-reward-list role="list"></ul>
+          </div>
+
+          <div class="bonus-card bonus-card--history">
+            <h2 class="bonus-card__title">История операций</h2>
+            <ul class="history-list" data-history-list role="list">
+              <li class="history-list__empty">Пока нет операций</li>
+            </ul>
+          </div>
+        </div>
+
+        <aside class="cabinet-hint">
+          <h3 class="cabinet-hint__title">Как получить баллы</h3>
+          <ul class="bonus-benefits" role="list">
+            <li>+100 баллов за регистрацию</li>
+            <li>+50 баллов за заявку на дистрибуцию</li>
+            <li>Обменивайте баллы на скидки и услуги</li>
+          </ul>
+          <a class="btn btn--primary" href="index.html#contact">Отправить заявку на релиз</a>
+        </aside>
+      </section>
+
+      <section class="cabinet-panel" data-cabinet-panel="profile" hidden aria-label="Профиль">
+        <div class="profile-card">
+          <h2 class="profile-card__title">Данные аккаунта</h2>
+          <dl class="profile-list">
+            <div class="profile-list__item">
+              <dt>Имя / Проект</dt>
+              <dd data-profile-name>—</dd>
+            </div>
+            <div class="profile-list__item">
+              <dt>Email</dt>
+              <dd data-profile-email>—</dd>
+            </div>
+            <div class="profile-list__item">
+              <dt>Дата регистрации</dt>
+              <dd data-profile-since>—</dd>
+            </div>
+            <div class="profile-list__item">
+              <dt>Бонусный баланс</dt>
+              <dd><span data-profile-points>0</span> баллов</dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <a href="index.html" class="logo" aria-label="LVR — на главную">
+        <span class="logo__mark" aria-hidden="true">LVR</span>
+      </a>
+      <p class="site-footer__copy">&copy; <time datetime="2026">2026</time> LVR. Все права защищены.</p>
+      <nav class="site-footer__nav" aria-label="Навигация в подвале">
+        <a href="index.html">Главная</a>
+        <a href="index.html#contact">Заявка</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script type="module" src="js/cabinet.js"></script>
+</body>
+</html>
